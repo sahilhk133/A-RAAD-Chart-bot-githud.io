@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>a'raad – Healthcare AI Chatbot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #eef2f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .chat-container {
+      width: 100%;
+      max-width: 420px;
+      height: 90vh;
+      background: #ffffff;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+
+    .header {
+      background: #0d6efd;
+      color: #fff;
+      padding: 14px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .header small {
+      display: block;
+      font-size: 12px;
+      font-weight: normal;
+    }
+
+    .chat-area {
+      flex: 1;
+      padding: 12px;
+      overflow-y: auto;
+      background: #f8f9fa;
+    }
+
+    .bot-message, .user-message {
+      max-width: 80%;
+      padding: 10px 12px;
+      margin: 8px 0;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .bot-message {
+      background: #e7f1ff;
+      color: #000;
+      align-self: flex-start;
+    }
+
+    .user-message {
+      background: #d1e7dd;
+      align-self: flex-end;
+      text-align: right;
+    }
+
+    .emergency {
+      background: #f8d7da !important;
+      color: #842029 !important;
+      font-weight: bold;
+      border-left: 4px solid red;
+    }
+
+    .input-area {
+      display: flex;
+      padding: 10px;
+      gap: 6px;
+      border-top: 1px solid #ddd;
+    }
+
+    .input-area input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    .input-area button {
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .send-btn {
+      background: #0d6efd;
+      color: #fff;
+    }
+
+    .mic-btn {
+      background: #198754;
+      color: #fff;
+    }
+
+    .lang-select {
+      padding: 6px;
+      font-size: 12px;
+      border-radius: 6px;
+      border: none;
+      margin-left: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="header">
+    a'raad – Healthcare AI Chatbot
+    <small>Emergency • English / हिंदी</small>
+  </div>
+
+  <div class="chat-area" id="chat">
+    <div class="bot-message">Hello! I am <b>a'raad</b>. How can I help you today?</div>
+  </div>
+
+  <div class="input-area">
+    <select id="language" class="lang-select">
+      <option value="en">EN</option>
+      <option value="hi">HI</option>
+    </select>
+    <input type="text" id="userInput" placeholder="Describe your problem..." />
+    <button class="mic-btn" onclick="startMic()">🎙️</button>
+    <button class="send-btn" onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<script>
+  const chat = document.getElementById('chat');
+  const input = document.getElementById('userInput');
+
+  function addMessage(text, className) {
+    const div = document.createElement('div');
+    div.className = className;
+    div.innerHTML = text;
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function sendMessage() {
+    const text = input.value.trim();
+    if (!text) return;
+
+    addMessage(text, 'user-message');
+    handleResponse(text.toLowerCase());
+    input.value = '';
+  }
+
+  function handleResponse(text) {
+
+  // HEART ATTACK / CARDIAC EMERGENCY
+  if (
+    text.includes('heart attack') ||
+    text.includes('cardiac arrest') ||
+    text.includes('chest pain') ||
+    text.includes('दिल का दौरा') ||
+    text.includes('हार्ट अटैक') ||
+    text.includes('सीने में दर्द')
+  ) {
+    addMessage(
+      `🚨 <b>EMERGENCY: HEART ATTACK</b><br><br>
+      <b>Immediate Steps:</b><br>
+      • Sit or lie down calmly<br>
+      • Call ambulance immediately (112 / 108)<br>
+      • Loosen tight clothing<br>
+      • If unconscious, start CPR<br><br>
+      ▶ <a href="https://www.youtube.com/watch?v=cosVBV96E2g" target="_blank">
+      Watch CPR Video</a>`,
+      'bot-message emergency'
+    );
+  }
+
+  // PREGNANCY EMERGENCY
+  else if (
+    text.includes('pregnancy') ||
+    text.includes('pregnant') ||
+    text.includes('गर्भ') ||
+    text.includes('प्रेग्नेंसी')
+  ) {
+    addMessage(
+      `🚨 <b>PREGNANCY EMERGENCY</b><br><br>
+      • Seek immediate medical help<br>
+      • Do not take medicines without doctor advice<br>
+      • Go to nearest hospital`,
+      'bot-message emergency'
+    );
+  }
+
+  // WIDAL / TYPHOID
+  else if (
+    text.includes('widal') ||
+    text.includes('typhoid') ||
+    text.includes('टाइफाइड')
+  ) {
+    addMessage(
+      `<b>Widal / Typhoid Information</b><br><br>
+      • Caused by Salmonella bacteria<br>
+      • Symptoms: fever, weakness, stomach pain<br>
+      • Drink clean water<br>
+      • Doctor consultation required`,
+      'bot-message'
+    );
+  }
+
+  // COMMON FEVER
+  else if (
+    text.includes('fever') ||
+    text.includes('बुखार')
+  ) {
+    addMessage(
+      `You may have fever.<br>
+      • Take rest<br>
+      • Drink fluids<br>
+      • If fever lasts > 3 days, see doctor`,
+      'bot-message'
+    );
+  }
+
+  // COMMON & INFECTIOUS DISEASES
+  else if (text.includes('common cold') || text.includes('cold') || text.includes('जुकाम')) {
+    addMessage('Common Cold (Rhinovirus):<br>• Runny nose, sneezing<br>• Drink warm fluids<br>• Rest well<br>• Usually self-limiting', 'bot-message');
+  }
+  else if (text.includes('flu') || text.includes('influenza')) {
+    addMessage('Influenza (Flu):<br>• Fever, body aches, cough<br>• Rest & fluids<br>• See doctor if severe', 'bot-message');
+  }
+  else if (text.includes('covid')) {
+    addMessage('COVID-19:<br>• Fever, cough, breathing difficulty<br>• Isolate yourself<br>• Get tested & consult doctor', 'bot-message');
+  }
+  else if (text.includes('hiv') || text.includes('aids')) {
+    addMessage('HIV/AIDS:<br>• Weak immunity<br>• Requires lifelong medical care<br>• Consult specialist immediately', 'bot-message');
+  }
+  else if (text.includes('hepatitis')) {
+    addMessage('Hepatitis (A/B/C):<br>• Liver infection<br>• Jaundice, fatigue<br>• Blood tests required<br>• Doctor consultation needed', 'bot-message');
+  }
+  else if (text.includes('measles')) {
+    addMessage('Measles:<br>• Fever, rash, cough<br>• Highly contagious<br>• Vaccination prevents measles', 'bot-message');
+  }
+  else if (text.includes('chickenpox')) {
+    addMessage('Chickenpox:<br>• Itchy rash, fever<br>• Avoid scratching<br>• Isolate to prevent spread', 'bot-message');
+  }
+  else if (text.includes('dengue')) {
+    addMessage('Dengue Fever:<br>• High fever, joint pain<br>• Avoid painkillers like aspirin<br>• Seek hospital care if platelets drop', 'bot-message emergency');
+  }
+  else if (text.includes('tuberculosis') || text.includes('tb')) {
+    addMessage('Tuberculosis (TB):<br>• Chronic cough, weight loss<br>• Needs long-term treatment<br>• Do not stop medicines', 'bot-message');
+  }
+  else if (text.includes('cholera')) {
+    addMessage('Cholera:<br>• Severe diarrhea & dehydration<br>• Drink ORS immediately<br>• Medical emergency', 'bot-message emergency');
+  }
+  else if (text.includes('typhoid')) {
+    addMessage('Typhoid Fever:<br>• Prolonged fever, weakness<br>• Clean water & antibiotics needed<br>• Doctor consultation required', 'bot-message');
+  }
+  else if (text.includes('strep throat')) {
+    addMessage('Strep Throat:<br>• Sore throat, fever<br>• Antibiotics required<br>• See doctor', 'bot-message');
+  }
+  else if (text.includes('uti') || text.includes('urinary')) {
+    addMessage('UTI:<br>• Burning urination<br>• Drink water<br>• Antibiotics may be needed', 'bot-message');
+  }
+  else if (text.includes('ringworm') || text.includes('athlete')) {
+    addMessage('Ringworm / Athlete\'s Foot:<br>• Fungal infection<br>• Keep area dry<br>• Use antifungal cream', 'bot-message');
+  }
+  else if (text.includes('candidiasis') || text.includes('thrush')) {
+    addMessage('Candidiasis (Thrush):<br>• White patches, itching<br>• Antifungal treatment needed', 'bot-message');
+  }
+  else if (text.includes('malaria')) {
+    addMessage('Malaria:<br>• Fever with chills<br>• Mosquito-borne<br>• Blood test & treatment needed', 'bot-message emergency');
+  }
+  else if (text.includes('giardiasis')) {
+    addMessage('Giardiasis:<br>• Diarrhea, stomach cramps<br>• Drink clean water<br>• Medical treatment required', 'bot-message');
+  }
+  else if (text.includes('hookworm') || text.includes('pinworm')) {
+    addMessage('Hookworm / Pinworm Infection:<br>• Abdominal pain, itching<br>• Deworming medicine needed<br>• Maintain hygiene', 'bot-message');
+  }
+
+  // DEFAULT RESPONSE
+  else {
+    addMessage('I understand your concern. Please share more symptoms or consult a qualified doctor.', 'bot-message');
+  }
+}
+
+  function startMic() {
+    if (!('webkitSpeechRecognition' in window)) {
+      alert('Speech recognition not supported in this browser');
+      return;
+    }
+    const recognition = new webkitSpeechRecognition();
+    const lang = document.getElementById('language').value;
+    recognition.lang = lang === 'hi' ? 'hi-IN' : 'en-US';
+    recognition.onresult = function(event) {
+      input.value = event.results[0][0].transcript;
+    };
+    recognition.start();
+  }
+</script>
+
+</body>
+</html>
